@@ -861,6 +861,11 @@ eventFrame:SetScript("OnEvent", function(_, _, addon)
       hook(legacyMixin, "OnEnter", achievementOnEnter)
       hook(legacyMixin, "OnLeave", GameTooltip_Hide)
     end
+  elseif addon == "Blizzard_AdventureMap" then
+    -- the scouting map tooltips are plain title and description lines, so only the pin knows the quest id
+    local function addPinQuest(pin) add(GameTooltip, pin.questID, "quest") end
+    hook(AdventureMap_QuestOfferPinMixin, "OnMouseEnter", addPinQuest)
+    hook(AdventureMap_QuestChoicePinMixin, "OnMouseEnter", addPinQuest)
   elseif addon == "Blizzard_GarrisonUI" then
     -- ability id
     hook(_G, "AddAutoCombatSpellToTooltip", function (tooltip, info)
